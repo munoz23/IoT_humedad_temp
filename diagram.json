@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "author": "LuisMuñoz",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -20, "left": -20, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "bb", "top": -12.6, "left": 127.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 0.3,
+      "left": 330.6,
+      "attrs": { "temperature": "-20.2", "humidity": "45.5" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledTemp",
+      "top": 34.8,
+      "left": 195.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24.85,
+      "left": 144,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -83.2,
+      "left": 231.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 102.2,
+      "left": 192,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "bb:tp1", "red", [] ],
+    [ "esp:GND", "bb:tn1", "black", [] ],
+    [ "bb:tp1", "bb:tp30", "red", [] ],
+    [ "bb:tn1", "bb:tn30", "black", [] ],
+    [ "bb:tp5", "dht:VCC", "red", [] ],
+    [ "bb:tn5", "dht:GND", "black", [] ],
+    [ "esp:15", "bb:5a", "green", [] ],
+    [ "bb:5a", "bb:5e", "green", [] ],
+    [ "bb:5e", "dht:SDA", "green", [] ],
+    [ "esp:2", "bb:10a", "green", [] ],
+    [ "bb:10a", "r1:1", "green", [] ],
+    [ "r1:2", "bb:10e", "green", [] ],
+    [ "bb:10e", "ledTemp:A", "green", [] ],
+    [ "ledTemp:C", "bb:tn10", "black", [] ],
+    [ "esp:4", "bb:15a", "green", [] ],
+    [ "esp:3V3", "bb:bp.1", "red", [ "v0" ] ],
+    [ "esp:GND.1", "bb:bn.1", "black", [ "h0" ] ],
+    [ "bb:bp.17", "bb:21b.j", "green", [ "v0" ] ],
+    [ "bb:bn.20", "bb:24b.j", "green", [ "v0" ] ],
+    [ "bb:22b.j", "esp:D15", "orange", [ "v57.6", "h-240", "v-86.4" ] ],
+    [ "r1:2", "bb:8t.a", "gold", [ "v0", "h18" ] ],
+    [ "bb:tn.5", "bb:7t.a", "black", [ "v0" ] ],
+    [ "bb:tn.25", "bb:bn.25", "black", [ "v-0.1", "h40", "v172.8" ] ],
+    [ "bb:bp.25", "bb:tp.25", "red", [ "v-0.9", "h40", "v-172.8", "h-38.4" ] ],
+    [ "esp:D13", "r1:1", "gold", [ "h-23.4", "v-148.3", "h38.4" ] ],
+    [ "ldr1:VCC", "bb:tp.24", "red", [ "h19.2" ] ],
+    [ "ldr1:GND", "bb:tn.23", "black", [ "h0" ] ],
+    [
+      "esp:D32",
+      "ldr1:AO",
+      "green",
+      [ "h-42.6", "v-90.6", "h268.8", "v-67.2", "h220.8", "v67.2" ]
+    ],
+    [ "esp:D14", "bb:1b.g", "green", [ "h-33", "v101.6", "h153.6", "v-19.2" ] ],
+    [ "ledTemp:A", "bb:8t.e", "", [ "$bb" ] ],
+    [ "ledTemp:C", "bb:7t.e", "", [ "$bb" ] ],
+    [ "dht:VCC", "bb:21b.g", "", [ "$bb" ] ],
+    [ "dht:SDA", "bb:22b.g", "", [ "$bb" ] ],
+    [ "dht:NC", "bb:23b.g", "", [ "$bb" ] ],
+    [ "dht:GND", "bb:24b.g", "", [ "$bb" ] ],
+    [ "btn1:1.l", "bb:5b.g", "", [ "$bb" ] ],
+    [ "btn1:2.l", "bb:5b.i", "", [ "$bb" ] ],
+    [ "btn1:1.r", "bb:12b.g", "", [ "$bb" ] ],
+    [ "btn1:2.r", "bb:12b.i", "", [ "$bb" ] ],
+    [ "bb:bn.11", "bb:13b.g", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
